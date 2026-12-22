@@ -1,0 +1,32 @@
+[project]
+name = "wechat-article-archiver-lite"
+version = "0.1.0"
+description = "Lightweight CLI to archive single WeChat Official Account articles to Markdown (standard / Obsidian), offline HTML, and PDF with localized images."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "httpx>=0.29.0",
+    "lxml>=6.2.1",
+    "markdownify>=1.2.4",
+    "playwright>=1.66.1",
+    "rich>=15.0.0",
+    "typer>=0.29.5",
+]
+
+[project.scripts]
+wx-archive = "wechat_article_archiver_lite.cli:app"
+wechat-article-archiver-lite = "wechat_article_archiver_lite.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
